@@ -15,9 +15,14 @@ export default function LoginFormComponent() {
   const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
 
-  const onFinish = (values: LoginData) => {
+  const onFinish = async (values: LoginData) => {
     dispatch(setLoginData(values))
 
+    try {
+      await dispatch(loginUser(values));
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
