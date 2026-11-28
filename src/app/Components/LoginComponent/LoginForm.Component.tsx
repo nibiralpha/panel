@@ -48,7 +48,7 @@ export default function LoginFormComponent() {
         >
           <Form.Item
             name="username"
-            label="Username or Email"
+            label="Username"
             rules={[{ required: true, message: 'Please enter your username!' }]}
           >
             <Input prefix={<UserOutlined />} placeholder="Username" size="large" />
@@ -62,14 +62,14 @@ export default function LoginFormComponent() {
             <Input.Password prefix={<LockOutlined />} placeholder="Password" size="large" />
           </Form.Item>
 
-          <Form.Item style={{ marginBottom: 16 }}>
+          {/* <Form.Item style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Form.Item name="remember" valuePropName="checked" noStyle>
                 <Checkbox>Remember me</Checkbox>
               </Form.Item>
               <Link href="#forgot">Forgot password?</Link>
             </div>
-          </Form.Item>
+          </Form.Item> */}
 
           <Form.Item style={{ marginBottom: 16 }}>
             <Button type="primary" htmlType="submit" icon={<LoginOutlined />} size="large" block>
