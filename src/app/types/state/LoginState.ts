@@ -1,5 +1,7 @@
 export interface LoginInterface {
     login: LoginStateInterface
+    loading: boolean;
+
 }
 
 export interface LoginStateInterface {

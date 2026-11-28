@@ -1,21 +1,25 @@
-import { createSlice } from "@reduxjs/toolkit"
+import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 import { Slider } from "antd"
+import { LoginInterface, LoginStateInterface } from "@app-types/state/LoginState";
 
-const initialState = {
-    username: "",
-    password: ""
+const initialState: LoginInterface = {
+    login: {
+        userName: "",
+        password: ""
+    },
+    loading: false
 }
 
 export const LoginSlice = createSlice({
     name: "login",
     initialState,
     reducers: {
-        setLoginData: (state, action) => {
-            // return { ...state, loading: action.payload }
+        setLoginData: (state, action: PayloadAction<LoginStateInterface>) => {
+            return { ...state, login: { ...action.payload } }
         },
         setLoading: (state, action) => {
-            return {...state, loading: action.payload}
-         }
+            return { ...state, loading: action.payload }
+        }
     }
 })
 
