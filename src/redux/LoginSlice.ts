@@ -1,5 +1,4 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
-import { Slider } from "antd"
 import { LoginInterface, LoginStateInterface } from "@app-types/state/LoginState";
 
 const initialState: LoginInterface = {
@@ -24,3 +23,4 @@ export const LoginSlice = createSlice({
 })
 
 export const { setLoginData, setLoading } = LoginSlice.actions
+export default LoginSlice.reducer

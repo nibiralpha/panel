@@ -1,8 +1,8 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-// import LoginSlice from "./LoginSlice";
+import LoginSlice from "./LoginSlice";
 
 const rootReducer = combineReducers({
-  // LoginSlice: LoginSlice,
+  LoginSlice: LoginSlice,
 });
 
 export const store = configureStore({

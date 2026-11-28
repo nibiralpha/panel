@@ -4,14 +4,20 @@
 import React from 'react';
 import { Form, Input, Button, Checkbox, Card, Typography, Space } from 'antd';
 import { UserOutlined, LockOutlined, LoginOutlined } from '@ant-design/icons';
+import { LoginData, loginUser } from '@Services/Login/index';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/src/redux/store';
+import { setLoginData } from '@/src/redux/LoginSlice';
 
 const { Title, Text, Link } = Typography;
 
 export default function LoginFormComponent() {
+  const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
 
-  const onFinish = (values: object) => {
-    console.log('Login Form Submitted Values: ', values);
+  const onFinish = (values: LoginData) => {
+    dispatch(setLoginData(values))
+
   };
 
   return (
@@ -23,12 +29,12 @@ export default function LoginFormComponent() {
       backgroundColor: '#f5f5f5',
       padding: '20px'
     }}>
-      <Card 
-        style={{ 
-          width: '100%', 
-          maxWidth: 400, 
+      <Card
+        style={{
+          width: '100%',
+          maxWidth: 400,
           borderRadius: 8,
-          boxShadow: '0 4px 12px rgba(0,0,0,0.08)' 
+          boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
@@ -47,7 +53,7 @@ export default function LoginFormComponent() {
           requiredMark={false}
         >
           <Form.Item
-            name="username"
+            name="userName"
             label="Username"
             rules={[{ required: true, message: 'Please enter your username!' }]}
           >
