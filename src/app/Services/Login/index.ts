@@ -12,7 +12,7 @@ const loginUser = ({ userName, password }: LoginData) => {
         try {
             console.log("DATA", userName, password);
             dispatch(setLoading(true))
-            const loginUser = await login({ userName, password })
+            const loginUser = await login({ userName: userName, password: password })
             dispatch(setLoading(false))
 
         } catch (error: unknown) {

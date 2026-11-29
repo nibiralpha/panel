@@ -1,7 +1,7 @@
 import axios from "axios";
 import { BASEURL } from "@Constant/Api";
 
-const TOKEN = process.env.NEXT_PUBLIC_TMDB_READ_ACCESS_TOKEN;
+const TOKEN = "111"
 
 export const apiClient = axios.create({
     baseURL: BASEURL,
