@@ -5,15 +5,18 @@ import React from 'react';
 import { Form, Input, Button, Checkbox, Card, Typography, Space } from 'antd';
 import { UserOutlined, LockOutlined, LoginOutlined } from '@ant-design/icons';
 import { LoginData, loginUser } from '@Services/Login/index';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@/src/redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/src/redux/store';
 import { setLoginData } from '@/src/redux/LoginSlice';
+import { log } from 'console';
 
 const { Title, Text, Link } = Typography;
 
 export default function LoginFormComponent() {
   const dispatch = useDispatch<AppDispatch>();
   const [form] = Form.useForm();
+
+  const loading = useSelector((state: RootState) => state.LoginSlice.loading);
 
   const onFinish = async (values: LoginData) => {
     dispatch(setLoginData(values))
@@ -83,7 +86,7 @@ export default function LoginFormComponent() {
           </Form.Item> */}
 
           <Form.Item style={{ marginBottom: 16 }}>
-            <Button type="primary" htmlType="submit" icon={<LoginOutlined />} size="large" block>
+            <Button loading={loading} type="primary" htmlType="submit" icon={<LoginOutlined />} size="large" block>
               Sign In
             </Button>
           </Form.Item>
