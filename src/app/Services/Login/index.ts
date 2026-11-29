@@ -1,5 +1,5 @@
 import { Dispatch } from "@reduxjs/toolkit";
-import LoginSlice, { setLoading } from "@redux/LoginSlice";
+import LoginSlice, { setError, setLoading } from "@redux/LoginSlice";
 import { login } from "@Api/Login";
 
 export interface LoginData {
@@ -11,11 +11,14 @@ const loginUser = ({ userName, password }: LoginData) => {
     return async (dispatch: Dispatch) => {
         try {
             dispatch(setLoading(true))
+            dispatch(setError(false))
             const loginUser = await login({ userName: userName, password: password })
 
             dispatch(setLoading(false))
+            dispatch(setError(false))
 
         } catch (error: unknown) {
+            dispatch(setError(true))
             dispatch(setLoading(false))
             throw error
         }

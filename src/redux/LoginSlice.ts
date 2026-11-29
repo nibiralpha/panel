@@ -6,7 +6,8 @@ const initialState: LoginInterface = {
         userName: "",
         password: ""
     },
-    loading: false
+    loading: false,
+    error: false
 }
 
 export const LoginSlice = createSlice({
@@ -18,9 +19,12 @@ export const LoginSlice = createSlice({
         },
         setLoading: (state, action) => {
             return { ...state, loading: action.payload }
+        },
+        setError: (state, action) => {
+            return { ...state, error: action.payload }
         }
     }
 })
 
-export const { setLoginData, setLoading } = LoginSlice.actions
+export const { setLoginData, setLoading, setError } = LoginSlice.actions
 export default LoginSlice.reducer

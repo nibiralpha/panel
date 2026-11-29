@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import { Form, Input, Button, Checkbox, Card, Typography, Space } from 'antd';
+import { Form, Input, Button, Checkbox, Card, Typography, Space, Alert } from 'antd';
 import { UserOutlined, LockOutlined, LoginOutlined } from '@ant-design/icons';
 import { LoginData, loginUser } from '@Services/Login/index';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,6 +17,7 @@ export default function LoginFormComponent() {
   const [form] = Form.useForm();
 
   const loading = useSelector((state: RootState) => state.LoginSlice.loading);
+  const error = useSelector((state: RootState) => state.LoginSlice.error);
 
   const onFinish = async (values: LoginData) => {
     dispatch(setLoginData(values))
@@ -60,6 +61,7 @@ export default function LoginFormComponent() {
           onFinish={onFinish}
           requiredMark={false}
         >
+
           <Form.Item
             name="userName"
             label="Username"
@@ -76,16 +78,14 @@ export default function LoginFormComponent() {
             <Input.Password prefix={<LockOutlined />} placeholder="Password" size="large" />
           </Form.Item>
 
-          {/* <Form.Item style={{ marginBottom: 16 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Form.Item name="remember" valuePropName="checked" noStyle>
-                <Checkbox>Remember me</Checkbox>
-              </Form.Item>
-              <Link href="#forgot">Forgot password?</Link>
-            </div>
-          </Form.Item> */}
-
-          <Form.Item style={{ marginBottom: 16 }}>
+          {error === true && (
+            <Alert
+              message={"Username or password mismatch"}
+              type="error"
+              showIcon
+            />
+          )}
+          <Form.Item style={{ marginBottom: 16, marginTop: 16 }}>
             <Button loading={loading} type="primary" htmlType="submit" icon={<LoginOutlined />} size="large" block>
               Sign In
             </Button>
