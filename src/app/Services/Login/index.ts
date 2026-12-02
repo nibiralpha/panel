@@ -12,11 +12,11 @@ const loginUser = ({ userName, password }: LoginData) => {
         try {
             dispatch(setLoading(true))
             dispatch(setError(false))
-            const loginUser = await login({ userName: userName, password: password })
-            console.log(loginUser);
+            const response = await login({ userName: userName, password: password })
 
-            localStorage.setItem("access_token", loginUser?.data?.accessToken)
-            
+            localStorage.setItem("access_token", response?.data?.accessToken);
+            localStorage.setItem("user", JSON.stringify(response.data.user));
+
             dispatch(setLoading(false))
             dispatch(setError(false))
 
