@@ -3,5 +3,5 @@ import { BASEURL } from "@Constant/Api";
 import { apiClient } from "./Client";
 
 export const login = async (data: any) => {
-    const response = await apiClient.post("/api/v1/auth/login", data);
+    return await apiClient.post("/api/v1/auth/login", data);
 }
