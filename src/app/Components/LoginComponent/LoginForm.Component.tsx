@@ -80,7 +80,7 @@ export default function LoginFormComponent() {
 
           {error === true && (
             <Alert
-              message={"Username or password mismatch"}
+              title={"Username or password mismatch"}
               type="error"
               showIcon
             />
